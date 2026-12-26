@@ -1,0 +1,31 @@
+
+<div class="app-container">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+
+    <h2 class="logo">EduSphere</h2>
+    <p class="subtitle">Student Management</p>
+
+    <nav>
+      <a routerLink="/dashboard" routerLinkActive="active">
+        Dashboard
+      </a>
+
+      <a routerLink="/students" routerLinkActive="active">
+        Students
+      </a>
+
+      <a routerLink="/add-student" routerLinkActive="active">
+        Add Student
+      </a>
+    </nav>
+
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <router-outlet></router-outlet>
+  </main>
+
+</div>

@@ -1,0 +1,109 @@
+
+<div class="dashboard-container">
+
+  <!-- Dashboard Heading -->
+  <div class="welcome-section">
+    <div>
+      <h1>Dashboard</h1>
+      <p>Welcome to Student Management System</p>
+    </div>
+
+    <div class="date-box">
+      <span>Today</span>
+      <strong>{{ todayDate }}</strong>
+    </div>
+  </div>
+
+  <!-- Statistics Cards -->
+  <div class="stats-grid">
+
+    <div class="stat-card blue">
+      <div class="stat-icon">👨‍🎓</div>
+      <div>
+        <h3>Total Students</h3>
+        <h2>{{ totalStudents }}</h2>
+        <p>Registered students</p>
+      </div>
+    </div>
+
+    <div class="stat-card green">
+      <div class="stat-icon">✓</div>
+      <div>
+        <h3>Present Today</h3>
+        <h2>{{ presentStudents }}</h2>
+        <p>Students present</p>
+      </div>
+    </div>
+
+    <div class="stat-card red">
+      <div class="stat-icon">✕</div>
+      <div>
+        <h3>Absent Today</h3>
+        <h2>{{ absentStudents }}</h2>
+        <p>Students absent</p>
+      </div>
+    </div>
+
+    <div class="stat-card purple">
+      <div class="stat-icon">📚</div>
+      <div>
+        <h3>Active Courses</h3>
+        <h2>3</h2>
+        <p>Available courses</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Course Overview -->
+  <div class="section-card">
+    <h2>Course Overview</h2>
+    <p class="section-description">
+      Student enrolment across our training programs.
+    </p>
+
+    <div class="course-grid">
+
+      <div class="course-card">
+        <div class="course-icon blue-icon">💻</div>
+        <h3>Full Stack Software Development</h3>
+        <h2>{{ fullStackStudents }}</h2>
+        <p>Enrolled Students</p>
+      </div>
+
+      <div class="course-card">
+        <div class="course-icon green-icon">📊</div>
+        <h3>Data Science</h3>
+        <h2>{{ dataScienceStudents }}</h2>
+        <p>Enrolled Students</p>
+      </div>
+
+      <div class="course-card">
+        <div class="course-icon purple-icon">🤖</div>
+        <h3>Artificial Intelligence</h3>
+        <h2>{{ aiStudents }}</h2>
+        <p>Enrolled Students</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Quick Actions -->
+  <div class="section-card quick-actions">
+    <h2>Quick Actions</h2>
+    <p class="section-description">
+      Manage your training institute students.
+    </p>
+
+    <div class="action-buttons">
+      <a routerLink="/add-student" class="action-btn primary-btn">
+        + Add New Student
+      </a>
+
+      <a routerLink="/students" class="action-btn secondary-btn">
+        View All Students →
+      </a>
+    </div>
+  </div>
+
+</div>

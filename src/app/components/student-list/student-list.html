@@ -1,0 +1,160 @@
+
+<div class="student-container">
+
+  <!-- Page Heading -->
+  <div class="page-heading">
+    <div>
+      <h1>Students</h1>
+      <p>Manage all registered training students.</p>
+    </div>
+
+    <a routerLink="/add-student" class="add-button">
+      + Add Student
+    </a>
+  </div>
+
+  <!-- Search and Filter -->
+  <div class="filter-card">
+
+    <div class="search-box">
+      <input
+        type="text"
+        [(ngModel)]="searchText"
+        placeholder="Search by name, email or course..."
+      />
+    </div>
+
+    <select [(ngModel)]="selectedCourse">
+      <option value="">All Courses</option>
+
+      <option *ngFor="let course of courses" [value]="course">
+        {{ course }}
+      </option>
+    </select>
+
+    <button class="clear-button" (click)="clearSearch()">
+      Clear
+    </button>
+
+  </div>
+
+  <!-- Student Table -->
+  <div class="table-card">
+
+    <div class="table-heading">
+      <div>
+        <h2>Student Records</h2>
+        <p>{{ filteredStudents.length }} students found</p>
+      </div>
+    </div>
+
+    <div class="table-responsive">
+
+      <table *ngIf="filteredStudents.length > 0; else emptyState">
+
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Student Name</th>
+            <th>Email</th>
+            <th>Course</th>
+            <th>Age</th>
+            <th>Attendance</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let student of filteredStudents">
+
+            <td>#{{ student.id }}</td>
+
+            <td class="student-name">
+              {{ student.fullName }}
+            </td>
+
+            <td>{{ student.email }}</td>
+
+            <td>
+              <span class="course-label">
+                {{ student.course }}
+              </span>
+            </td>
+
+            <td>{{ student.age }}</td>
+
+            <td>
+              <select
+                class="attendance-select"
+                [ngModel]="student.attendanceStatus"
+                (ngModelChange)="markAttendance(student.id, $event)"
+              >
+                <option value="Not Marked">Not Marked</option>
+                <option value="Present">Present</option>
+                <option value="Absent">Absent</option>
+              </select>
+            </td>
+
+            <td>
+              <div class="action-group">
+
+                <button
+                  class="edit-button"
+                  (click)="editStudent(student.id)">
+                  Edit
+                </button>
+
+                <button
+                  class="delete-button"
+                  (click)="deleteStudent(student.id)">
+                  Delete
+                </button>
+
+              </div>
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+      <!-- Empty State -->
+      <ng-template #emptyState>
+        <div class="empty-state">
+          <div class="empty-icon">👨‍🎓</div>
+
+          <h3>
+            {{ students.length === 0
+              ? 'No Students Registered'
+              : 'No Matching Students Found' }}
+          </h3>
+
+          <p>
+            {{ students.length === 0
+              ? 'Start by registering your first training student.'
+              : 'Try changing your search or course filter.' }}
+          </p>
+
+          <a
+            *ngIf="students.length === 0"
+            routerLink="/add-student"
+            class="add-button">
+            + Register First Student
+          </a>
+
+          <button
+            *ngIf="students.length > 0"
+            class="clear-button"
+            (click)="clearSearch()">
+            Clear Filters
+          </button>
+        </div>
+      </ng-template>
+
+    </div>
+
+  </div>
+
+</div>
