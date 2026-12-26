@@ -113,13 +113,13 @@ Through this project, I gained practical experience in:
 
 ## 👨‍💻 Developer
 
-**Naveen Kilari**
+**Spandana Gadipi**
 
-B.Tech – Computer Science and Engineering (AI & ML)
+B.Tech – Computer Science and Engineering 
 
-GitHub: [kilari-Naveen](https://github.com/kilari-Naveen)
+GitHub: [spandana-456](https://https://github.com/spandana-456)
 
-LinkedIn: [Naveen Kilari](https://www.linkedin.com/in/naveen-kilari-505338348/)
+LinkedIn: [Spandana Gadipi](https://www.linkedin.com/in/gadipi-spandana-420aa9309)
 
 ---
 
